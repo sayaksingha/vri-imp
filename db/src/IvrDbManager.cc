@@ -266,12 +266,12 @@ DbErrorCodes IvrDbManager::ReInit()
 			mConn.Disconnect ();
 		}
 
-		int lDbClient = 1;
+		int lDbClient = 0;
 		if(mDbClient == SA_MySQL_Client)
-         lDbClient = 1;
-      if(mDbClient == SA_PostgreSQL_Client)
-         lDbClient = 10;
-      else
+			lDbClient = 1;
+		else if(mDbClient == SA_PostgreSQL_Client)
+			lDbClient = 10;
+		else
 			lDbClient = 0;
 
 		this->Init(lDbClient);
@@ -343,12 +343,12 @@ DbErrorCodes IvrDbManager::CheckDBStatus()
 		else if (mConn.isConnected ())
 			mConn.Disconnect ();
 
-		int lDbClient = 1;
+		int lDbClient = 0;
 		if(mDbClient == SA_MySQL_Client)
 			lDbClient = 1;
-      if(mDbClient == SA_PostgreSQL_Client)
-         lDbClient = 10;
-      else
+		else if(mDbClient == SA_PostgreSQL_Client)
+			lDbClient = 10;
+		else
 			lDbClient = 0;
 
 		this->Init(mDbName, mDbUser, mDbPass, lDbClient);
