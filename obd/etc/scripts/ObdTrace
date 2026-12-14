@@ -1,0 +1,190 @@
+#  @(#) $Id: ObdTrace,v 1.1.4.3 2016/04/12 21:59:51 shijuc Exp $
+#!/bin/sh
+
+#*****************************************************************************
+#Set the environment
+#*****************************************************************************
+
+if [ ! -f /opt/ivr/etc/scripts/ivr.env ]
+then
+echo "Please edit this script to set the ivr.env path"
+echo ""
+echo "---------------------------------------"
+echo -e "\033[35mAborting Obd SIGCFG Sequence\033[0m"
+exit
+fi
+source /opt/ivr/etc/scripts/ivr.env
+
+#*****************************************************************************
+if [ -z "${PRODUCT_HOME}" ]
+then
+echo "PRODUCT_HOME not set"
+echo ""
+echo "---------------------------------------"
+echo -e "\033[35mAborting Ivr SIGCFG Sequence\033[0m"
+exit
+fi
+
+#*****************************************************************************
+# Source function library.
+#*****************************************************************************
+if [ ! -f $PRODUCT_HOME/etc/scripts/functions ]
+then
+echo "functions is not present in the expected path - " $PRODUCT_HOME/etc/scripts/
+echo ""
+echo "---------------------------------------"
+echo -e "\033[35mAborting Obd SIGTRACE Sequence\033[0m"
+exit
+fi
+source $PRODUCT_HOME/etc/scripts/functions
+
+#************************* OBD Scheduler ********************************
+echo " "
+echo "------------------------------------------------------------------------"
+echo -n "Sending SIGTRACE to OBD_Scheduler    : "
+killproc OBD_Scheduler -12
+RETVAL=$?
+echo
+if [ $RETVAL -ne 0 ]
+ then
+     echo "Unable to send SIGTRACE to OBD_Scheduler"
+fi
+#sleep $PROCESS_INIT_DELAY
+
+#************************* OBD RspHdlr**********************************
+echo " "
+echo "------------------------------------------------------------------------"
+echo -n "Sending SIGTRACE to OBD_RspHdlr     : "
+killproc OBD_RspHdlr -12
+RETVAL=$?
+echo
+if [ $RETVAL -ne 0 ]
+ then
+     echo "Unable to send SIGTRACE to OBD_RspHdlr"
+fi
+#sleep $PROCESS_INIT_DELAY
+
+#************************* OBD ClientPrMgr *******************************
+echo " "
+echo "------------------------------------------------------------------------"
+echo -n "Sending SIGTRACE to OBD_ClientPrMgr    : "
+killproc OBD_ClientPrMgr -12
+RETVAL=$?
+echo
+if [ $RETVAL -ne 0 ]
+ then
+     echo "Unable to send SIGTRACE to OBD_ClientPrMgr"
+fi
+#sleep $PROCESS_INIT_DELAY
+
+#************************* OBD ClientTptInfoLoader ***********************************
+ echo " "
+echo "------------------------------------------------------------------------"
+echo -n "Sending SIGTRACE to OBD_ClientTptInfoLoader        : "
+killproc OBD_ClientTptInfoLoader -12
+RETVAL=$?
+echo
+if [ $RETVAL -ne 0 ]
+ then
+     echo "Unable to send SIGTRACE to OBD_ClientTptInfoLoader"
+fi
+#sleep $PROCESS_INIT_DELAY
+
+#************************* OBD ResetChannelTpt ***********************************
+echo " "
+echo "------------------------------------------------------------------------"
+echo -n "Sending SIGTRACE to OBD_ResetChannelTpt        : "
+killproc OBD_ResetChannelTpt -12
+RETVAL=$?
+echo
+if [ $RETVAL -ne 0 ]
+ then
+     echo "Unable to send SIGTRACE to OBD_ResetChannelTpt"
+fi
+#sleep $PROCESS_INIT_DELAY
+
+
+
+#************************* OBD CgiMsgHdlr ********************************
+echo " "
+echo "------------------------------------------------------------------------"
+echo -n "Sending SIGTRACE to OBD_CgiMsgHdlr         : "
+killproc OBD_CgiMsgHdlr  -12
+RETVAL=$?
+echo
+if [ $RETVAL -ne 0 ]
+ then
+     echo "Unable to send SIGTRACE to OBD_CgiMsgHdlr"
+fi
+#sleep $PROCESS_INIT_DELAY
+
+#************************* OBD CallFlowBuilder ********************************
+echo " "
+echo "------------------------------------------------------------------------"
+echo -n "Sending SIGTRACE to OBD_CallFlowBuilder     : "
+killproc OBD_CallFlowBuilder -12
+RETVAL=$?
+echo
+if [ $RETVAL -ne 0 ]
+ then
+     echo "Unable to send SIGTRACE to OBD_CallFlowBuilder"
+fi
+
+#************************* OBD_ClientAlertMgr ******************************
+echo " "
+echo "------------------------------------------------------------------------"
+echo -n "Sending SIGTRACE to OBD_ClientAlertMgr:"
+killproc OBD_ClientAlertMgr -12
+RETVAL=$?
+echo
+if [ $RETVAL -ne 0 ]
+ then
+      echo "Unable to send SIGTRACE to OBD_ClientAlertMgr"
+fi
+
+#************************* OBD_CampAlertMgr ******************************
+echo " "
+echo "------------------------------------------------------------------------"
+echo -n "Sending SIGTRACE to OBD_CampAlertMgr:"
+killproc OBD_CampAlertMgr -12
+RETVAL=$?
+echo
+if [ $RETVAL -ne 0 ]
+ then
+      echo "Unable to send SIGTRACE to OBD_CampAlertMgr"
+fi
+
+#************************* OBD_RpcAlrtClient ******************************
+echo " "
+echo "------------------------------------------------------------------------"
+echo -n "Sending SIGTRACE to OBD_RpcAlrtClient:"
+killproc OBD_RpcAlrtClient -12
+RETVAL=$?
+echo
+if [ $RETVAL -ne 0 ]
+ then
+      echo "Unable to send SIGTRACE to OBD_RpcAlrtClient"
+fi
+
+#************************* OBD_RpcAlrtServer ******************************
+echo " "
+echo "------------------------------------------------------------------------"
+echo -n "Sending SIGTRACE to OBD_RpcAlrtServer:"
+killproc OBD_RpcAlrtServer -12
+RETVAL=$?
+echo
+if [ $RETVAL -ne 0 ]
+ then
+      echo "Unable to send SIGTRACE to OBD_RpcAlrtServer"
+fi
+
+#*****************************************************************************
+echo " "
+echo "------------------------------------------------------------------------"
+$SETCOLOR_SUCCESS
+echo "------------------- OBD KERNEL SIG TRACE COMPLETE ---------------------"
+$SETCOLOR_NORMAL
+echo "------------------------------------------------------------------------"
+echo " "
+
+#*********************** End Of OBD Trace ************************************

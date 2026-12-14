@@ -1,0 +1,13 @@
+#  @(#) $Id: OBDVer.dat,v 1.1.4.3 2016/04/12 21:59:51 shijuc Exp $
+# Initial Release Version Details, Release Date:26-AUG-2013
+OBD_CallFlowBuilder.....:IVR_1-1_RC5:OBD CallFlow Builder Module.......:Rel 26-Aug-2013:md5sum
+OBD_CampAlertMgr........:IVR_1-1_RC5:OBD Campaign Alert Manager Module.:Rel 26-Aug-2013:
+OBD_ClientAlertMgr......:IVR_1-1_RC5:OBD Client Alert Manager Module...:Rel 26-Aug-2013:
+OBD_ClientPrMgr.........:IVR_1-1_RC5:OBD Client Priority Manager Module:Rel 26-Aug-2013:
+OBD_CgiMsgHdlr..........:IVR_1-1_RC5:OBD CGI Response Hdlr Module......:Rel 26-Aug-2013:
+OBD_ClientTptInfoLoader.:IVR_1-1_RC5:OBD Client TPT Info Loader Module.:Rel 26-Aug-2013:
+OBD_ResetChannelTpt.....:IVR_1-1_RC5:OBD Reset Channel Tpt Info Module.:Rel 26-Aug-2013:
+OBD_RspHdlr.............:IVR_1-1_RC5:OBD Response Handler Module.......:Rel 26-Aug-2013:
+OBD_Scheduler...........:IVR_1-1_RC5:OBD Scheduler Module..............:Rel 26-Aug-2013:
+OBD_RpcAlrtClient.......:IVR_1-1_RC5:OBD RPC Alert Client Module.......:Rel 26-Aug-2013:
+OBD_RpcAlrtServer.......:IVR_1-1_RC5:OBD RPC Alert Server Module.......:Rel 26-Aug-2013:

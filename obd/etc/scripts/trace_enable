@@ -1,0 +1,16 @@
+#  @(#) $Id: trace_enable,v 1.1.4.3 2016/04/12 21:59:51 shijuc Exp $
+#**************************** OBD Kernel Trace ***********************
+export TRACE_OBD_SCHEDULER=1
+export TRACE_OBD_DISPATCHER=1
+export TRACE_OBD_CLIENT_INFO_LDR=1
+export TRACE_OBD_RESET_TPT=1
+export TRACE_OBD_DISP=1
+export TRACE_OBD_CLI_PR=1
+export TRACE_OBD_SCHDL_RESP=1
+export TRACE_SHP=1
+export TRACE_OBD_CLIENT_ALERT_MGR=1
+export TRACE_OBD_RPC_REQ_CLIENT=1
+export TRACE_OBD_RPC_REQ_SERVER=1
+
+#****************** End Of trace_enable ******************************
+

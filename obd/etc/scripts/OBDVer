@@ -1,0 +1,72 @@
+#@(#) $Id: OBDVer,v 1.1.4.3 2016/04/12 21:59:50 shijuc Exp $
+#!/bin/sh
+
+################################################
+
+infofile=OBDVer.dat
+
+################################################
+# List of CBSE files
+
+obdfiles="
+OBD_CallFlowBuilder
+OBD_CampAlertMgr
+OBD_CgiMsgHdlr
+OBD_ClientAlertMgr
+OBD_ClientPrMgr
+OBD_ClientTptInfoLoader
+OBD_ResetChannelTpt
+OBD_RspHdlr
+OBD_Scheduler
+OBD_RpcAlrtClient
+OBD_RpcAlrtServer
+"
+
+################################################
+echo "#############################################################################################"
+echo "#                                     OBD Version Details                                   #"
+echo "#############################################################################################"
+
+for f in $obdfiles; do
+
+    if [ -f $OBD_HOME/$OBD_BIN_DIR/$f ]; then
+        # file exists
+        # find md5sum
+        cs1=`md5sum  $OBD_HOME/$OBD_BIN_DIR/$f | cut -s -d' ' -f1`
+
+        # find match in info file
+        match=`grep -m1 $cs1 $infofile`
+
+        cs2=`echo $match | cut -s -d':' -f5`
+        
+        if [ $cs2 ] && [ $cs1 == $cs2 ]; then
+            # info available
+            file=`echo $match | cut -s -d':' -f1`
+            version=`echo $match | cut -s -d':' -f2`
+            desc=`echo $match | cut -s -d':' -f3`
+            release=`echo $match | cut -s -d':' -f4`
+            echo -e " $file: $version: $desc: $release "
+        else
+            # info not available
+            echo `basename $f` : UNKNOWN
+            update=1
+        fi
+        
+    else
+        # file does not exist
+        echo File \"$f\" not present
+    fi
+    
+done
+echo "#############################################################################################"
+
+if [ $update ]; then
+    echo ""
+    echo "All the required information not available"
+    echo "Please update your \"$infofile\" file"
+fi
+
+echo ""
+
+################################################
+
