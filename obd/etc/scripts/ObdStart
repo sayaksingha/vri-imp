@@ -1,0 +1,124 @@
+#  @(#) $Id: ObdStart,v 1.1.4.3 2016/04/12 21:59:51 shijuc Exp $
+#!/bin/sh
+
+#*****************************************************************************
+#Set the environment
+. /opt/ivr/etc/scripts/ivr.env
+. $PRODUCT_HOME/etc/scripts/oam.env
+. /opt/ivr/etc/scripts/ivr.env
+
+#. $PRODUCT_HOME/etc/scripts/trace_enable
+
+#*****************************************************************************
+# Source function library.
+. $PRODUCT_HOME/etc/scripts/functions
+
+#*****************************************************************************
+echo " "
+echo "------------------------------------------------------------------------"
+$SETCOLOR_SUCCESS
+echo "-------------------------- OBD KERNEL STARTUP -------------------------"
+$SETCOLOR_NORMAL
+echo "------------------------------------------------------------------------"
+echo " "
+
+#***************************************************************************
+echo " "
+echo "------------------------------------------------------------------------"
+echo "Setting core file limit to 5000"
+echo " "
+ulimit -c 5000
+
+#**************** Launch OBD ClientTptInfoLoader ***************************
+echo " "
+echo "------------------------------------------------------------------------"
+echo "Starting OBD ClientTptInfoLoader"
+echo " "
+$PRODUCT_HOME/$PRODUCT_BIN_DIR/OBD_ClientTptInfoLoader 0 1
+sleep $PROCESS_INIT_DELAY
+
+#**************** Launch OBD ClientAlertMgr  *******************************
+echo " "
+echo "------------------------------------------------------------------------"
+echo "Starting OBD ClientAlertMgr"
+echo " "
+$PRODUCT_HOME/$PRODUCT_BIN_DIR/OBD_ClientAlertMgr 1&
+sleep $PROCESS_INIT_DELAY
+
+#**************** Launch OBD CampAlertMgr  *******************************
+echo " "
+echo "------------------------------------------------------------------------"
+echo "Starting OBD CampAlertMgr"
+echo " "
+$PRODUCT_HOME/$PRODUCT_BIN_DIR/OBD_CampAlertMgr 1&
+sleep $PROCESS_INIT_DELAY
+
+#**************** Launch OBD CallFlowBuilder *******************************
+echo " "
+echo "------------------------------------------------------------------------"
+echo "Starting OBD CallFlowBuilder"
+echo " "
+$PRODUCT_HOME/$PRODUCT_BIN_DIR/OBD_CallFlowBuilder 1&
+sleep $PROCESS_INIT_DELAY 
+sleep $PROCESS_INIT_DELAY 
+
+#******************** Launch OBD ClientPrMgr *******************************
+echo " "
+echo "------------------------------------------------------------------------"
+echo "Starting OBD ClientPrMgr"
+echo " "
+$PRODUCT_HOME/$PRODUCT_BIN_DIR/OBD_ClientPrMgr 1&
+sleep $PROCESS_INIT_DELAY 
+sleep $PROCESS_INIT_DELAY 
+
+#**************** Launch OBD RspHdlr ***************************************
+echo " "
+echo "------------------------------------------------------------------------"
+echo "Starting OBD RspHdlr"
+echo " "
+$PRODUCT_HOME/$PRODUCT_BIN_DIR/OBD_RspHdlr 1&
+sleep $PROCESS_INIT_DELAY
+
+#****************** Launch OBD Scheduler ***********************************
+echo " "
+echo "------------------------------------------------------------------------"
+echo "Starting OBD Scheduler"
+echo " "
+$PRODUCT_HOME/$PRODUCT_BIN_DIR/OBD_Scheduler 1&
+sleep $PROCESS_INIT_DELAY
+
+#****************** Launch OBD ResetChannelTpt ******************************
+echo " "
+echo "------------------------------------------------------------------------"
+echo "Starting OBD ResetChannelTpt"
+echo " "
+$PRODUCT_HOME/$PRODUCT_BIN_DIR/OBD_ResetChannelTpt &
+sleep $PROCESS_INIT_DELAY
+
+#**************** Launch OBD RpcAlrtClient ***********************************
+echo " "
+echo "------------------------------------------------------------------------"
+echo "Starting OBD RpcAlrtClient"
+echo " "
+$PRODUCT_HOME/$PRODUCT_BIN_DIR/OBD_RpcAlrtClient 1&
+sleep $PROCESS_INIT_DELAY
+
+#**************** Launch OBD RpcAlrtServer ***********************************
+echo " "
+echo "------------------------------------------------------------------------"
+echo "Starting OBD RpcAlrtServer"
+echo " "
+$PRODUCT_HOME/$PRODUCT_BIN_DIR/OBD_RpcAlrtServer 1&
+sleep $PROCESS_INIT_DELAY
+
+. $PRODUCT_HOME/etc/scripts/ObdTrace
+
+#*****************************************************************************
+echo " "
+echo "------------------------------------------------------------------------"
+$SETCOLOR_SUCCESS
+echo "----------------- OBD KERNEL STARTUP SEQUENCE COMPLETE ----------------"
+$SETCOLOR_NORMAL
+echo "------------------------------------------------------------------------"
+echo " "
+#************************ End Of ObdStart ***********************************

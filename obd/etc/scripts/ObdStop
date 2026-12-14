@@ -1,0 +1,167 @@
+#  @(#) $Id: ObdStop,v 1.1.4.3 2016/04/12 21:59:51 shijuc Exp $
+#!/bin/bash
+
+#*****************************************************************************
+#Set the environment
+. /opt/ivr/etc/scripts/ivr.env
+. $PRODUCT_HOME/etc/scripts/oam.env
+
+#*****************************************************************************
+# Source function library.
+. /opt/ivr/etc/scripts/functions
+
+#*****************************************************************************
+echo " "
+echo "------------------------------------------------------------------------"
+$SETCOLOR_WARNING
+echo "-------------------------- OBD KERNEL SHUTDOWN ------------------------"
+$SETCOLOR_NORMAL
+echo "------------------------------------------------------------------------"
+echo " "
+
+if [ $MMP_ENABLE -eq 1 ]
+ then
+. $PRODUCT_HOME/etc/scripts/ObdStop 
+fi
+
+#************************* OBD_ClientAlertMgr ********************************
+echo " "
+echo "------------------------------------------------------------------------"
+echo -n "Shutting down OBD ClientAlertMgr    : "
+killproc OBD_ClientAlertMgr
+RETVAL=$?
+echo
+if [ $RETVAL -ne 0 ]
+ then
+     echo "Unable to kill OBD ClientAlertMgr"
+fi
+echo " "
+sleep $PROCESS_INIT_DELAY
+
+#************************* OBD_CampAlertMgr ********************************
+echo " "
+echo "------------------------------------------------------------------------"
+echo -n "Shutting down OBD CampAlertMgr    : "
+killproc OBD_CampAlertMgr
+RETVAL=$?
+echo
+if [ $RETVAL -ne 0 ]
+ then
+     echo "Unable to kill OBD CampAlertMgr"
+fi
+echo " "
+sleep $PROCESS_INIT_DELAY
+
+#************************* OBD CallFlowBuilder ********************************
+echo " "
+echo "------------------------------------------------------------------------"
+echo -n "Shutting down OBD CallFlowBuilder                      : "
+killproc OBD_CallFlowBuilder 
+RETVAL=$?
+echo
+if [ $RETVAL -ne 0 ]
+ then
+     echo "Unable to kill OBD CallFlowBuilder"
+fi
+echo " "
+sleep $PROCESS_INIT_DELAY
+
+#*************************** OBD ClientPrMgr *******************************
+echo " "
+echo "------------------------------------------------------------------------"
+echo -n "Shutting down OBD ClientPrMgr                   : "
+killproc OBD_ClientPrMgr
+RETVAL=$?
+echo
+if [ $RETVAL -ne 0 ]
+ then
+     echo "Unable to kill OBD ClientPrMgr"
+fi
+echo " "
+sleep $PROCESS_INIT_DELAY
+
+#************************* OBD RspHdlr  *************************************
+echo " "
+echo "------------------------------------------------------------------------"
+echo -n "Shutting down OBD RspHdlr                      : "
+killproc OBD_RspHdlr 
+RETVAL=$?
+echo
+if [ $RETVAL -ne 0 ]
+ then
+     echo "Unable to kill OBD RspHdlr"
+fi
+echo " "
+sleep $PROCESS_INIT_DELAY
+
+#************************* OBD Scheduler ***** ******************************
+echo " "
+echo "------------------------------------------------------------------------"
+echo -n "Shutting down OBD Scheduler                  : "
+killproc OBD_Scheduler 
+RETVAL=$?
+echo
+if [ $RETVAL -ne 0 ]
+ then
+     echo "Unable to kill OBD_Scheduler"
+fi
+echo " "
+sleep $PROCESS_INIT_DELAY
+
+#************************* OBD ResetChannelTpt *******************************
+echo " "
+echo "------------------------------------------------------------------------"
+echo -n "Shutting down OBD_ResetChannelTpt                  : "
+killproc OBD_ResetChannelTpt
+RETVAL=$?
+echo
+if [ $RETVAL -ne 0 ]
+then
+echo "Unable to kill OBD_ResetChannelTpt"
+fi
+echo " "
+sleep $PROCESS_INIT_DELAY
+
+#************************* OBD_RpcAlrtClient  *******************************
+echo " "
+echo "------------------------------------------------------------------------"
+echo -n "Shutting down OBD_RpcAlrtClient                    : "
+killproc OBD_RpcAlrtClient  
+RETVAL=$?
+echo
+if [ $RETVAL -ne 0 ]
+then
+echo "Unable to kill OBD_RpcAlrtClient"
+fi
+echo " "
+sleep $PROCESS_INIT_DELAY
+
+#************************* OBD_RpcAlrtServer  *******************************
+echo " "
+echo "------------------------------------------------------------------------"
+echo -n "Shutting down OBD_RpcAlrtServer                    : "
+killproc OBD_RpcAlrtServer  
+RETVAL=$?
+echo
+if [ $RETVAL -ne 0 ]
+then
+echo "Unable to kill OBD_RpcAlrtServer"
+fi
+echo " "
+sleep $PROCESS_INIT_DELAY
+
+#************************* OBD Request Server ***************************
+echo " "
+echo "------------------------------------------------------------------------"
+echo "Cleaning IPCs "
+#. $PRODUCT_HOME/etc/scripts/CleanIPC
+
+#*****************************************************************************
+echo " "
+echo "------------------------------------------------------------------------"
+$SETCOLOR_WARNING
+echo "---------------- OBD KERNEL SHUTDOWN SEQUENCE COMPLETE ----------------"
+$SETCOLOR_NORMAL
+echo "------------------------------------------------------------------------"
+echo " "
+#*********************** End Of IvrStop *************************************

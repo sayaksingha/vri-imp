@@ -1,0 +1,17 @@
+#  @(#) $Id: trace_disable,v 1.1.4.3 2016/04/12 21:59:51 shijuc Exp $
+#************************* OBD Kernel Trace **************************
+unset TRACE_OBD_SCHEDULER
+unset TRACE_OBD_DISPATCHER
+unset TRACE_OBD_CLIENT_INFO_LDR
+unset TRACE_OBD_RESET_TPT
+unset TRACE_OBD_DISP
+unset TRACE_OBD_CLI_PR
+unset TRACE_OBD_SCHDL_RESP
+unset TRACE_SHP
+unset TRACE_OBD_CLIENT_ALERT_MGR
+unset TRACE_OBD_RPC_REQ_CLIENT
+unset TRACE_OBD_RPC_REQ_SERVER
+
+#****************** End Of trace_disable ******************************
+
+

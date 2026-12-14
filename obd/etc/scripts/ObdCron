@@ -1,0 +1,33 @@
+# @(#) $Id: ObdCron,v 1.1.4.3 2016/04/12 21:59:51 shijuc Exp $
+#!/bin/csh
+#***********************************************************************
+# NAME
+# IvrCron
+#
+# COPYRIGHT
+#    BITL -- Copyright (C) 2011 Tayana Software Solutions Pvt Ltd.,
+#
+# DESCRIPTION
+#
+# Originated : Kothari Komal 
+#***********************************************************************
+
+#***********************************************************************
+#Log Rotate:- run every one hour
+0 * * * * /usr/sbin/logrotate -s /opt/ivr/tmp/logrotate.status /opt/ivr/etc/config/logrotate.conf >> /opt/ivr/var/log/logrotate.out 2>&1
+
+#***********************************************************************
+#Log Cleaner
+00 02 * * * sh /opt/ivr/etc/scripts/logcleaner.sh >> /opt/ivr/var/log/logcleaner.log 2>&1
+
+#***********************************************************************
+# Process Monitor startup:- run every 5 minutes
+*/5 * * * * source /opt/ivr/etc/scripts/ivr.env; source /opt/oam/etc/scripts/oam.env; /opt/oam/bin/OamProcessMonitor >> /opt/ivr/var/log/OamProcessMonitor.out 2>&1
+
+#***********************************************************************
+#Daily Backup:- run everyday at 20 past 00 hours
+20 00 * * * source /opt/ivr/etc/scripts/ivr.env; sh /opt/ivr/etc/scripts/IvrBackup.sh  >> /opt/ivr/var/log/IvrDailyBackup.out 2>&1
+
+#***********************************************************************
+#Gui procedrues
+30 * * * *  sh /opt/ivr/etc/scripts/CallProcGui.sh >> /opt/ivr/var/log/procedure.log 2>&1

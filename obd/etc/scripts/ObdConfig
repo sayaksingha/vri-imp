@@ -1,0 +1,208 @@
+#  @(#) $Id: ObdConfig,v 1.1.4.3 2016/04/12 21:59:51 shijuc Exp $
+#!/bin/sh
+
+#*****************************************************************************
+#Set the environment
+#*****************************************************************************
+
+if [ ! -f /opt/ivr/etc/scripts/ivr.env ]
+then
+echo "Please edit this script to set the ivr.env path"
+echo ""
+echo "---------------------------------------"
+echo -e "\033[35mAborting OBD SIGCFG Sequence\033[0m"
+exit
+fi
+source /opt/ivr/etc/scripts/ivr.env
+
+#*****************************************************************************
+if [ -z "${PRODUCT_HOME}" ]
+then
+echo "PRODUCT_HOME not set"
+echo ""
+echo "---------------------------------------"
+echo -e "\033[35mAborting OBD SIGCFG Sequence\033[0m"
+exit
+fi
+
+#*****************************************************************************
+# Source function library.
+#*****************************************************************************
+if [ ! -f $PRODUCT_HOME/etc/scripts/functions ]
+then
+echo "functions is not present in the expected path - " $PRODUCT_HOME/etc/scripts/
+echo ""
+echo "---------------------------------------"
+echo -e "\033[35mAborting OBD SIGCFG Sequence\033[0m"
+exit
+fi
+source $PRODUCT_HOME/etc/scripts/functions
+
+#************************* OBD_CallFlowBuilder *******************************
+echo " "
+echo "------------------------------------------------------------------------"
+echo -n "Sending SIGCFG to OBD_CallFlowBuilder   : "
+killproc OBD_CallFlowBuilder -10
+RETVAL=$?
+echo
+if [ $RETVAL -ne 0 ]
+ then
+     echo "Unable to send SIGCFG to OBD_CallFlowBuilder"
+fi
+#sleep $PROCESS_INIT_DELAY
+
+#************************* OBD_CampAlertMgr **********************************
+echo " "
+echo "------------------------------------------------------------------------"
+echo -n "Sending SIGCFG to OBD_CampAlertMgr      : "
+killproc OBD_CampAlertMgr -10
+RETVAL=$?
+echo
+if [ $RETVAL -ne 0 ]
+ then
+     echo "Unable to send SIGCFG to OBD_CampAlertMgr"
+fi
+#sleep $PROCESS_INIT_DELAY
+
+#************************* OBD_ClientAlertMgr *******************************
+echo " "
+echo "------------------------------------------------------------------------"
+echo -n "Sending SIGCFG to OBD_ClientAlertMgr    : "
+killproc OBD_ClientAlertMgr -10
+RETVAL=$?
+echo
+if [ $RETVAL -ne 0 ]
+ then
+     echo "Unable to send SIGCFG to OBD_ClientAlertMgr"
+fi
+#sleep $PROCESS_INIT_DELAY
+
+#************************* OBD_CgiMsgHdlr *******************************
+echo " "
+echo "------------------------------------------------------------------------"
+echo -n "Sending SIGCFG to OBD_CgiMsgHdlr    : "
+killproc OBD_CgiMsgHdlr -10
+RETVAL=$?
+echo
+if [ $RETVAL -ne 0 ]
+ then
+     echo "Unable to send SIGCFG to OBD_CgiMsgHdlr"
+fi
+#sleep $PROCESS_INIT_DELAY
+
+#************************* OBD_ClientPrMgr ********************************
+echo " "
+echo "------------------------------------------------------------------------"
+echo -n "Sending SIGCFG to OBD_ClientPrMgr     : "
+killproc OBD_ClientPrMgr -10
+RETVAL=$?
+echo
+if [ $RETVAL -ne 0 ]
+ then
+     echo "Unable to send SIGCFG to OBD_ClientPrMgr"
+fi
+#sleep $PROCESS_INIT_DELAY
+
+#************************* OBD_ClientTptInfoLoader **************************
+echo " "
+echo "------------------------------------------------------------------------"
+echo -n "Sending SIGCFG to OBD_ClientTptInfoLoader : "
+killproc OBD_ClientTptInfoLoader -10
+RETVAL=$?
+echo
+if [ $RETVAL -ne 0 ]
+ then
+     echo "Unable to send SIGCFG to OBD_ClientTptInfoLoader"
+fi
+#sleep $PROCESS_INIT_DELAY
+
+#************************* OBD_ResetChannelTpt ******************************
+echo " "
+echo "------------------------------------------------------------------------"
+echo -n "Sending SIGCFG to OBD_ResetChannelTpt   : "
+killproc OBD_ResetChannelTpt -10
+RETVAL=$?
+echo
+if [ $RETVAL -ne 0 ]
+ then
+     echo "Unable to send SIGCFG to OBD_ResetChannelTpt "
+fi
+#sleep $PROCESS_INIT_DELAY
+
+#************************* IVR_Scheduler ********************************
+echo " "
+echo "------------------------------------------------------------------------"
+echo -n "Sending SIGCFG to                       : "
+killproc OBD_Scheduler -10
+RETVAL=$?
+echo
+if [ $RETVAL -ne 0 ]
+ then
+     echo "Unable to send SIGCFG to OBD_Scheduler"
+fi
+#sleep $PROCESS_INIT_DELAY
+
+#************************* OBD_ResetChannelTpt ********************************
+echo " "
+echo "------------------------------------------------------------------------"
+echo -n "Sending SIGCFG to OBD_ResetChannelTpt    : "
+killproc OBD_ResetChannelTpt -10
+RETVAL=$?
+echo
+if [ $RETVAL -ne 0 ]
+ then
+     echo "Unable to send SIGCFG to OBD_ResetChannelTptr"
+fi
+#sleep $PROCESS_INIT_DELAY
+
+#************************* OBD_RspHdlr    *************************************
+echo " "
+echo "------------------------------------------------------------------------"
+echo -n "Sending SIGCFG to OBD_RspHdlr  : "
+killproc OBD_RspHdlrt -10
+RETVAL=$?
+echo
+if [ $RETVAL -ne 0 ]
+ then
+     echo "Unable to send SIGCFG to OBD_ResetChannelTptr"
+fi
+
+#*****************************************************************************
+echo " "
+echo "------------------------------------------------------------------------"
+$SETCOLOR_SUCCESS
+echo "-------------------- OBD KERNEL SIG CFG COMPLETE -----------------------"
+$SETCOLOR_NORMAL
+echo "------------------------------------------------------------------------"
+echo " "
+
+if [ $IVR_EXTAPP -eq 1 ]
+ then
+#************************* OBD_RpcAlrtClient ********************************
+echo " "
+echo "------------------------------------------------------------------------"
+echo -n "Sending SIGCFG to OBD_RpcAlrtClient     : "
+killproc OBD_RpcAlrtClient -10
+RETVAL=$?
+echo
+if [ $RETVAL -ne 0 ]
+ then
+     echo "Unable to send SIGCFG to OBD_RpcAlrtClient"
+fi
+#sleep $PROCESS_INIT_DELAY
+
+#************************* IVR_RpcAlrtServer ********************************
+echo " "
+echo "------------------------------------------------------------------------"
+echo -n "Sending SIGCFG to OBD_RpcAlrtServer     : "
+killproc OBD_RpcAlrtServer -10
+RETVAL=$?
+echo
+if [ $RETVAL -ne 0 ]
+ then
+     echo "Unable to send SIGCFG to OBD_RpcAlrtServer"
+fi
+#sleep $PROCESS_INIT_DELAY
+fi
+
+#*********************** End Of OBD Config ************************************
